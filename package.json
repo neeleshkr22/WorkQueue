@@ -1,0 +1,46 @@
+{
+  "name": "workqueue-typescript",
+  "version": "1.0.0",
+  "description": "A Distributed Background Task Processing System written in TypeScript, using Redis for job queuing",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start:producer": "ts-node src/producer/index.ts",
+    "start:worker": "ts-node src/worker/index.ts",
+    "start:all": "concurrently \"npm run start:producer\" \"npm run start:worker\"",
+    "dev:producer": "nodemon --exec ts-node src/producer/index.ts",
+    "dev:worker": "nodemon --exec ts-node src/worker/index.ts",
+    "lint": "eslint src/**/*.ts",
+    "test": "jest"
+  },
+  "keywords": [
+    "workqueue",
+    "redis",
+    "typescript",
+    "background-jobs",
+    "task-queue"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ioredis": "^5.3.2",
+    "uuid": "^9.0.0",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.10.0",
+    "@types/uuid": "^9.0.7",
+    "typescript": "^5.3.2",
+    "ts-node": "^10.9.2",
+    "nodemon": "^3.0.2",
+    "concurrently": "^8.2.2",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.55.0",
+    "jest": "^29.7.0",
+    "@types/jest": "^29.5.11",
+    "ts-jest": "^29.1.1"
+  }
+}
